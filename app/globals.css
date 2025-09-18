@@ -1,26 +1,26 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:where(.dark, .dark *));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base{
+  h2{
+    @apply text-2xl text-amber-950 hover:text-3xl hover:bg-amber-400 hover:inline
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components{
+  .card{
+    @apply w-full h-screen bg-violet-300 text-2xl p-10 border-8 border-amber-200
+  }
 }
+
+
+@utility flex-middle{
+  @apply flex items-center justify-center
+}
+
+
+
+
+
+

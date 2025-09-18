@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Tailwind CSS v4 Simple Notes
 
-## Getting Started
+## 1. **Dark Mode**
+To add **dark mode** styles in Tailwind, use `@custom-variant` and target the `.dark` class.
 
-First, run the development server:
+**Example**:
+```css
+@custom-variant dark (&:where(.dark, .dark *));
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Purpose:
+This targets elements with the .dark class for dark mode styles.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 2. Base Layer
+The base layer defines global styles like fonts, text sizes, and other basic settings.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Example:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+@layer base {
+  h2 {
+    @apply text-2xl text-gray-800;
+  }
+}
 
-## Learn More
+Purpose:
+Apply global styles to elements (like heading h2).
 
-To learn more about Next.js, take a look at the following resources:
+3. Component Layer
+The component layer defines reusable UI components like buttons, cards, etc.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Example:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+@layer components {
+  .card {
+    @apply bg-blue-500 text-white p-6 rounded-lg;
+  }
+}
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Purpose:
+Define styles for reusable components (e.g., .card).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4. Utility Layer
+The utility layer contains individual Tailwind utility classes for specific styles like padding, colors, and layout.
+
+Example:
+
+
+@utility flex-middle {
+  @apply flex items-center justify-center;
+}
+
+Purpose:
+Create reusable utilities (like flex-middle to center content).
+
+5. @apply for Reusability
+Use @apply to group Tailwind utilities into custom classes for easy reuse.
+
+Example:
+
+
+@layer components {
+  .btn {
+    @apply py-2 px-4 bg-blue-500 text-white rounded-lg;
+  }
+}
+
+Purpose:
+Reuse button styles (.btn) throughout your project.
+
+Summary
+Dark Mode: Use @custom-variant with .dark for dark mode styling.
+
+Base Layer: Define global styles for elements (e.g., h2).
+
+Component Layer: Create reusable UI components (e.g., .card).
+
+Utility Layer: Define utility classes (e.g., flex-middle).
+
+@apply: Group utilities for reuse in custom classes.
+
+
